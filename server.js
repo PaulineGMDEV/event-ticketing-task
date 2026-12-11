@@ -13,9 +13,20 @@ app.locals.data = data;
 
 
 // Routes
+//users
 const userRoutes = require('./routes/userRoutes');
 
 app.use('/api/users', userRoutes);
+
+//event
+const eventRoutes = require('./routes/eventRoutes');
+
+app.use('/api/events', eventRoutes);
+
+
+
+
+
 
 
 const PORT = 3000;
