@@ -9,8 +9,14 @@ app.use(express.json());
 // Load data from db.json
 const data = JSON.parse(fs.readFileSync('./db.json', 'utf8'));
 
-// Make data available to other files
 app.locals.data = data;
+
+
+// Routes
+const userRoutes = require('./routes/userRoutes');
+
+app.use('/api/users', userRoutes);
+
 
 const PORT = 3000;
 
