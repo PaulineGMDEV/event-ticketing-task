@@ -1,0 +1,19 @@
+
+const express = require('express');
+const fs = require('fs');
+
+const app = express();
+
+app.use(express.json());
+
+// Load data from db.json
+const data = JSON.parse(fs.readFileSync('./db.json', 'utf8'));
+
+// Make data available to other files
+app.locals.data = data;
+
+const PORT = 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
